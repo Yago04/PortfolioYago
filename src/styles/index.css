@@ -1,0 +1,48 @@
+/* src/styles/index.css */
+@import "tailwindcss";
+
+html {
+  /* Adiciona scroll suave entre as seções */
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply transition-colors duration-700 font-sans;
+}
+
+/* --- CLASSE DO PADRÃO PSICODÉLICO (Ativada por Clique) --- */
+.text-pattern {
+  /* Transição suave para a volta ao normal */
+  transition: -webkit-text-fill-color 0.5s, background-clip 0.5s, background-image 0.5s;
+}
+
+.text-pattern.activated {
+  /* Força a transparência nativa para revelar o fundo */
+  -webkit-text-fill-color: transparent !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+
+  /* O Padrão exato da sua imagem de referência com anéis secos (Azul, Cinza, Preto, Azul Claro) */
+  background-image: repeating-radial-gradient(
+    circle at 0% 0%,
+    #2563eb 0%,    /* Azul Royal forte */
+    #2563eb 6%,
+    #9ca3af 6%,    /* Cinza Claro */
+    #9ca3af 12%,
+    #1f2937 12%,   /* Cinza Escuro/Preto */
+    #1f2937 18%,
+    #60a5fa 18%,   /* Azul Claro */
+    #60a5fa 24%,
+    #1d4ed8 24%,   /* Azul Profundo */
+    #1d4ed8 30%
+  );
+  
+  background-size: 200% 200%;
+  animation: swirly-move 10s linear infinite alternate;
+}
+
+@keyframes swirly-move {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
